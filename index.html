@@ -175,10 +175,9 @@
 
                 try {
                     // Kirim ke Google Apps Script
-                    // Menggunakan mode 'no-cors' karena keterbatasan fetch langsung ke macro script dari frontend statis
-                    // Data dikirim sebagai text/plain untuk melewati preflight CORS
                     const response = await fetch(SCRIPT_URL, {
                         method: 'POST',
+                        mode: 'no-cors', // Memastikan mode no-cors aktif
                         headers: {
                             'Content-Type': 'text/plain;charset=utf-8',
                         },
@@ -186,8 +185,13 @@
                     });
 
                     // Sukses
-                    showAlert("<i class='fas fa-check-circle mr-2'></i> <b>Berhasil!</b> Pengaduan Anda telah terkirim dan tersimpan di database kami.", 'success');
+                    showAlert("<i class='fas fa-check-circle mr-2'></i> <b>Berhasil!</b> Pengaduan Anda telah terkirim.", 'success');
                     form.reset();
+
+                } catch (error) {
+                    console.error('Detail Error:', error); // Lihat error ini di Console (F12)
+                    showAlert("<i class='fas fa-exclamation-triangle mr-2'></i> <b>Gagal!</b> Cek Console (F12) untuk detail error. Pastikan URL SCRIPT_URL sudah benar dan sudah dideploy sebagai 'Anyone'.", 'error');
+                }
 
                 } catch (error) {
                     console.error('Error:', error);
