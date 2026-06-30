@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lapor BPN - Pengaduan Kantor Pertanahan Palembang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bpn: '#0f5132', // Warna hijau gelap khas institusi
+                        bpn_light: '#198754'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-bpn text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Placeholder Logo (Bisa diganti dengan logo BPN asli menggunakan tag img) -->
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-bpn text-xl font-bold">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">Lapor Kantah!</h1>
+                    <p class="text-xs text-gray-200">Kantor Pertanahan Kota Palembang</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8 text-center">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Layanan Pengaduan Masyarakat</h2>
+            <p class="text-gray-600">Sampaikan laporan, keluhan, atau indikasi pelanggaran terkait pelayanan pertanahan di Kota Palembang. Laporan Anda akan kami tindak lanjuti secara rahasia dan profesional.</p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+            <div class="bg-gray-50 border-b border-gray-200 px-6 py-4">
+                <h3 class="text-lg font-semibold text-gray-700"><i class="fas fa-edit mr-2 text-bpn"></i> Form Pengaduan</h3>
+            </div>
+            
+            <form id="pengaduanForm" class="p-6 space-y-6">
+                <!-- Grid untuk input text -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap *</label>
+                        <input type="text" id="nama" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bpn focus:border-bpn outline-none transition-all" placeholder="Sesuai KTP">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">NIK (Nomor Induk Kependudukan) *</label>
+                        <input type="number" id="nik" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bpn focus:border-bpn outline-none transition-all" placeholder="16 digit NIK">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">No. HP / WhatsApp *</label>
+                        <input type="tel" id="kontak" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bpn focus:border-bpn outline-none transition-all" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kategori Pengaduan *</label>
+                        <select id="kategori" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bpn focus:border-bpn outline-none transition-all bg-white">
+                            <option value="" disabled selected>Pilih Kategori...</option>
+                            <option value="Kelambatan Pelayanan">Kelambatan Pelayanan</option>
+                            <option value="Pungutan Liar (Pungli)">Pungutan Liar (Pungli)</option>
+                            <option value="Sengketa Lahan">Sengketa/Konflik Lahan</option>
+                            <option value="Sertifikat Ganda / Palsu">Sertifikat Ganda / Palsu</option>
+                            <option value="Perilaku Pegawai">Perilaku Pegawai</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Textarea -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Uraian Pengaduan *</label>
+                    <textarea id="uraian" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bpn focus:border-bpn outline-none transition-all" placeholder="Jelaskan secara detail masalah yang Anda hadapi, lokasi tanah, dll..."></textarea>
+                </div>
+
+                <!-- File Upload -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Bukti Foto (Maks. 3MB) *</label>
+                    <input type="file" id="foto" accept="image/png, image/jpeg, image/jpg" required class="block w-full text-sm text-gray-500
+                        file:mr-4 file:py-2 file:px-4
+                        file:rounded-lg file:border-0
+                        file:text-sm file:font-semibold
+                        file:bg-bpn file:text-white
+                        hover:file:bg-bpn_light cursor-pointer border border-gray-300 rounded-lg">
+                    <p class="text-xs text-gray-500 mt-1">Format: JPG, JPEG, PNG.</p>
+                </div>
+
+                <!-- Notifikasi / Pesan Error -->
+                <div id="alertBox" class="hidden rounded-lg p-4 text-sm"></div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="w-full bg-bpn hover:bg-bpn_light text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Kirim Pengaduan
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm">
+        <p>&copy; 2026 Kantor Pertanahan Kota Palembang. Aplikasi Pengaduan Masyarakat.</p>
+    </footer>
+
+    <script>
+        // ======= PENTING: GANTI URL DI BAWAH INI DENGAN URL DEPLOYMENT GOOGLE APPS SCRIPT ANDA =======
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFg7drjTqjNR4vY0SzicZuPnWW_Rdx8dbRgkS3jxM8OxnmoPQ-hSdMt7jDX4NfAziV/exec;
+        
+        const form = document.getElementById('pengaduanForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const alertBox = document.getElementById('alertBox');
+
+        // Fungsi menampilkan notifikasi
+        function showAlert(message, type) {
+            alertBox.className = `p-4 rounded-lg text-sm mb-4 block ${type === 'success' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'}`;
+            alertBox.innerHTML = message;
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if(SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbzFg7drjTqjNR4vY0SzicZuPnWW_Rdx8dbRgkS3jxM8OxnmoPQ-hSdMt7jDX4NfAziV/exec")) {
+                showAlert("<b>Error:</b> SCRIPT_URL belum diganti dengan URL Google Apps Script milik Anda. Baca petunjuk di repositori.", 'error');
+                return;
+            }
+
+            const fileInput = document.getElementById('foto');
+            const file = fileInput.files[0];
+
+            // Validasi ukuran file (Max 3MB)
+            if (file && file.size > 3 * 1024 * 1024) {
+                showAlert("Ukuran foto terlalu besar. Maksimal 3MB.", 'error');
+                return;
+            }
+
+            // Ubah tombol jadi loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Data...';
+            submitBtn.classList.replace('bg-bpn', 'bg-gray-400');
+            submitBtn.classList.replace('hover:bg-bpn_light', 'hover:bg-gray-400');
+            alertBox.classList.add('hidden');
+
+            // Proses membaca file ke Base64
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            
+            reader.onload = async function() {
+                const base64String = reader.result.split(',')[1];
+                
+                // Susun Payload
+                const payload = {
+                    nama: document.getElementById('nama').value,
+                    nik: document.getElementById('nik').value,
+                    kontak: document.getElementById('kontak').value,
+                    kategori: document.getElementById('kategori').value,
+                    uraian: document.getElementById('uraian').value,
+                    mimeType: file.type,
+                    filename: file.name,
+                    fotoBase64: base64String
+                };
+
+                try {
+                    // Kirim ke Google Apps Script
+                    // Menggunakan mode 'no-cors' karena keterbatasan fetch langsung ke macro script dari frontend statis
+                    // Data dikirim sebagai text/plain untuk melewati preflight CORS
+                    const response = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8',
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    // Sukses
+                    showAlert("<i class='fas fa-check-circle mr-2'></i> <b>Berhasil!</b> Pengaduan Anda telah terkirim dan tersimpan di database kami.", 'success');
+                    form.reset();
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert("<i class='fas fa-exclamation-triangle mr-2'></i> <b>Gagal!</b> Terjadi kesalahan jaringan. Coba beberapa saat lagi.", 'error');
+                } finally {
+                    // Kembalikan tombol ke keadaan semula
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pengaduan';
+                    submitBtn.classList.replace('bg-gray-400', 'bg-bpn');
+                    submitBtn.classList.replace('hover:bg-gray-400', 'hover:bg-bpn_light');
+                }
+            };
+
+            reader.onerror = function(error) {
+                showAlert("Gagal membaca file foto.", 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pengaduan';
+            };
+        });
+    </script>
+</body>
+</html>
